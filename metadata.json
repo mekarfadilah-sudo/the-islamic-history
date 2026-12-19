@@ -1,0 +1,6 @@
+{
+  "name": "The Islamic History Space",
+  "description": "Museum sejarah Islam digital yang menampilkan kisah lengkap 25 Rasul, 21 bab kronologis Sirah Nabawiyyah, linimasa, peta bersejarah interaktif, dan panduan riset sejarah berbasis AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

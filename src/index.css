@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+
+  /* Core Brand Identity Palette */
+  --color-emerald-deep: #063D35;
+  --color-emerald-deep-hover: #042D27;
+  --color-navy-dark: #101C2B;
+  --color-gold-antique: #C5A15A;
+  --color-gold-muted: #9C7B3C;
+  --color-ivory-warm: #F5F0E6;
+  --color-white-soft: #FFFFFF;
+
+  /* Harmonized Neutrals for Hairlines & Prose */
+  --color-museum-canvas: #F5F0E6;
+  --color-museum-surface: #ECE5D6;
+  --color-museum-paper: #FFFFFF;
+  --color-museum-line: #DDD3BE;
+  --color-museum-ink: #101C2B;
+  --color-museum-muted: #4A5563;
+  --color-museum-subtle: #647080;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory-warm);
+    color: var(--color-navy-dark);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+    line-height: 1.9;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-antique);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Islamic 8-point geometric pattern overlays (low opacity, museum restraint) */
+.islamic-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A15A' stroke-width='0.65' stroke-opacity='0.14'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Crect x='19' y='19' width='34' height='34' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.islamic-pattern-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23063D35' stroke-width='0.5' stroke-opacity='0.055'%3E%3Cpath d='M40 6 L48 32 L74 40 L48 48 L40 74 L32 48 L6 40 L32 32 Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Refined Islamic architectural arch silhouette */
+.islamic-arch-frame {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+/* Soft museum card elevation */
+.museum-card-shadow {
+  box-shadow: 0 12px 32px -16px rgba(16, 28, 43, 0.12);
+}
+
+/* Subtle transition animation (compositor-only) */
+@keyframes galleryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-reveal {
+  animation: galleryReveal 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gallery-reveal {
+    animation: none;
+  }
+}
+
+/* Drop cap styling for museum monographs */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 600;
+  float: left;
+  line-height: 0.85;
+  margin-right: 0.65rem;
+  margin-top: 0.15rem;
+  color: var(--color-emerald-deep);
+}
